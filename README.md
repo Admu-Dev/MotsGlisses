@@ -32,9 +32,9 @@
 
 * 🎲 **Génération Procédurale** : Création de plateaux aléatoires respectant les fréquences réelles des lettres dans la langue française.
 * 🍏 **Gravité Dynamique** : Gestion de la chute des lettres colonne par colonne après validation.
-* ⚡ **Performance** : Dictionnaire de +300 000 mots chargé et trié en mémoire pour une validation instantanée.
+* ⚡ **Performance** : Dictionnaire de +300 000 mots chargé et trié via un algorithme de Tri Rapide (Quick Sort).
 * 💾 **Persistance** : Sauvegarde et chargement de parties via fichiers CSV.
-* ⏱️ **Gestion du Temps** : Chronomètres précis (Global & Par tour) utilisant `Stopwatch`.
+* ⏱️ **Gestion du Temps** : Calcul du temps de jeu et des tours en temps réel via `DateTime`.
 * 🏆 **Scoring Avancé** : Formule favorisant les mots longs : `Score = (Σ Poids Lettres) × Longueur`.
 
 ---
@@ -47,11 +47,12 @@ Le projet suit une architecture **Orientée Objet** stricte, respectant le princ
 
 ```bash
 ├── MotsGlisses_COMPLET/       # 🎮 Cœur du jeu
-│   ├── Jeu.cs                 # Orchestrateur (Game Loop)
+│   ├── Jeu.cs                 # Orchestrateur (Boucle de jeu & Temps)
 │   ├── Plateau.cs             # Logique de grille & Gravité
 │   ├── Dictionnaire.cs        # Tri & Recherche de mots
 │   ├── Joueur.cs              # Gestion état joueur
-│   ├── MotsFrancais.txt       # Base de données (+300k mots)
+│   ├── Position.cs            # Utilitaire de coordonnées
+│   ├── Mots_Français.txt      # Base de données (+300k mots)
 │   └── Lettres.txt            # Config poids/fréquence
 ├── TestProject1/              # 🧪 Tests Unitaires
 │   └── Test1.cs               # Tests MSTest
@@ -64,15 +65,15 @@ Le projet suit une architecture **Orientée Objet** stricte, respectant le princ
 
 Ce projet est une démonstration technique implémentant manuellement des algorithmes fondamentaux :
 
-### 1. Tri Fusion (Merge Sort)
+### 1. Tri Rapide (Quick Sort)
 
-* **Utilisation** : Tri alphabétique du dictionnaire au chargement.
-* **Pourquoi ?** Complexité stable en  et approche "Diviser pour régner" récursive.
+* **Utilisation** : Tri alphabétique des listes de mots dans le dictionnaire au démarrage.
+* **Logique** : Algorithme récursif utilisant un pivot pour diviser la liste en deux sous-listes (petits et grands) et les trier efficacement (**O(n log n)** en moyenne).
 
 ### 2. Recherche Dichotomique (Binary Search)
 
 * **Utilisation** : Vérification de l'existence d'un mot.
-* **Performance** : Recherche quasi-instantanée () même sur 300 000 entrées.
+* **Performance** : Recherche quasi-instantanée (**O(log n)**) même sur 300 000 entrées, grâce au tri préalable.
 
 ### 3. Backtracking (DFS)
 
@@ -96,20 +97,19 @@ Ce projet est une démonstration technique implémentant manuellement des algori
 ### Option B : Via Terminal (CLI)
 
 1. **Cloner le dépôt :**
+
 ```bash
 git clone https://github.com/Admu-Dev/MotsGlisses.git
 cd MotsGlisses
 
 ```
 
-
 2. **Lancer le jeu :**
+
 ```bash
 dotnet run --project MotsGlisses_COMPLET
 
 ```
-
-
 
 ---
 
@@ -119,10 +119,9 @@ dotnet run --project MotsGlisses_COMPLET
 2. **Chemin** : Le mot peut serpenter vers le haut, la gauche, la droite ou en diagonale vers le haut.
 3. **Validation** : Le mot doit exister dans le dictionnaire français et faire au moins 2 lettres.
 4. **Stratégie** :
+
 * Visez les mots longs : Un mot de 6 lettres rapporte environ 11x plus qu'un mot de 2 lettres !
 * Anticipez la chute des lettres pour le tour suivant.
-
-
 
 ---
 
@@ -154,6 +153,3 @@ dotnet test
 ---
 
 *Projet réalisé dans le cadre du module d'Algorithmique Avancée & POO à École supérieure d'ingénieurs Léonard-de-Vinci (ESILV).*
-
----
-
